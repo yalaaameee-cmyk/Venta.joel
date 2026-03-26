@@ -1,0 +1,230 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda Equipos de Gym</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.producto{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.producto img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.precio{
+color:green;
+font-size:20px;
+font-weight:bold;
+}
+
+.oferta{
+text-decoration:line-through;
+color:red;
+font-size:14px;
+}
+
+button{
+background:#28a745;
+border:none;
+padding:10px;
+color:white;
+cursor:pointer;
+border-radius:6px;
+margin-top:10px;
+}
+
+button:hover{
+background:#1e7e34;
+}
+
+.eliminar{
+background:red;
+margin-left:10px;
+padding:5px 10px;
+}
+
+#carrito{
+position:fixed;
+right:0;
+top:0;
+background:white;
+width:300px;
+height:100%;
+padding:20px;
+box-shadow:-3px 0 10px rgba(0,0,0,0.2);
+overflow:auto;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+margin-top:20px;
+}
+
+.contacto{
+background:#eee;
+padding:10px;
+margin-top:20px;
+border-radius:8px;
+}
+
+.whatsapp{
+background:#25D366;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>joel</h1>
+<p>Equipos y suplementos para entrenar</p>
+</header>
+
+<div class="container">
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61">
+<h3>Mancuernas</h3>
+<p class="oferta">Antes S/150</p>
+<p class="precio">S/120</p>
+<button onclick="agregar('Mancuernas',120)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1">
+<h3>Creatina Monohidratada</h3>
+<p class="oferta">Antes S/120</p>
+<p class="precio">S/95</p>
+<button onclick="agregar('Creatina Monohidratada',95)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77">
+<h3>Banca Abdominal</h3>
+<p class="oferta">Antes S/320</p>
+<p class="precio">S/260</p>
+<button onclick="agregar('Banca Abdominal',260)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1576678927484-cc907957088c">
+<h3>Barra de Pesas</h3>
+<p class="precio">S/140</p>
+<button onclick="agregar('Barra de Pesas',140)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1517964603305-11c0f6f66012">
+<h3>Máquina Caminadora</h3>
+<p class="oferta">Antes S/1800</p>
+<p class="precio">S/1450</p>
+<button onclick="agregar('Caminadora',1450)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5">
+<h3>Colchoneta Fitness</h3>
+<p class="precio">S/45</p>
+<button onclick="agregar('Colchoneta',45)">Agregar</button>
+</div>
+
+</div>
+
+<div id="carrito">
+
+<h2>Carrito</h2>
+
+<ul id="lista"></ul>
+
+<p class="total">Total: S/<span id="total">0</span></p>
+
+<div class="contacto">
+
+<h3>Pago por Yape</h3>
+<p><b>234746</b></p>
+
+<h3>Comprar</h3>
+
+<a href="https://wa.me/51978722047" target="_blank">
+<button class="whatsapp">Comprar por WhatsApp</button>
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+let total = 0
+
+function agregar(nombre,precio){
+
+let lista = document.getElementById("lista")
+
+let item = document.createElement("li")
+
+item.textContent = nombre + " - S/" + precio
+
+let botonEliminar = document.createElement("button")
+botonEliminar.textContent = "X"
+botonEliminar.classList.add("eliminar")
+
+botonEliminar.onclick = function(){
+
+lista.removeChild(item)
+
+total -= precio
+
+document.getElementById("total").textContent = total
+
+}
+
+item.appendChild(botonEliminar)
+
+lista.appendChild(item)
+
+total += precio
+
+document.getElementById("total").textContent = total
+
+}
+
+</script>
+
+</body>
+</html>
+```
